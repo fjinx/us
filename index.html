@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level Up Love</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+  background: linear-gradient(135deg, #f18383, #d4b16a, #f49292, #e1c17a);
+  background-size: 400% 400%;
+  animation: gradientMove 8s ease infinite;
+
+  color: #111;
+   font-family: 'Press Start 2P', cursive;
+  text-align: center;
+  padding: 40px;
+}
+
+
+
+    @keyframes gradientMove {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    h1 {
+  color: #222;        /* tünd rəng */
+  font-weight: bold;   /* qalın yazı */
+  margin-top: 0;       /* yuxarıya yaxınlaşdırır */
+  margin-bottom: 5%; /* alt boşluq */
+  /* font-size: 48px;    */
+  font-weight:bolder;
+}
+
+
+    img.heart {
+      width:80px; /* başlanğıc ölçü */
+      margin-bottom:20px;
+      position: relative;
+      animation: floatHeart 3s ease-in-out infinite alternate;
+      transition: width 0.4s ease;
+    }
+
+    @keyframes floatHeart {
+      0%   { transform: translateY(0px) rotate(0deg); }
+      50%  { transform: translateY(-15px) rotate(5deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+
+    .question-box {
+      margin-top:20px;
+    }
+
+    .question {
+      font-size:24px;
+      font-weight: lighter;
+      margin-bottom:30px;
+      color: #111; /* tünd yazı */
+    }
+
+    .answers button {
+  background: #ecc77d;           /* tünd boz arxa fon */
+  border: none;
+  color: #333;                /* tünd yazı */
+   font-family: 'Press Start 2P', cursive;
+  font-weight: bold;
+  padding: 8px 16px;
+  margin: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.answers button:hover {
+  background: #d2a344;           /* hover zamanı açıq boz */
+  color: #fff;                /* yazı tünd qalır */
+}
+
+
+    #finalMsg{
+      display:none;
+      font-size:24px;
+      margin-top:20px;
+      color: #111; /* tünd yazı */
+      animation:fadeIn 1s forwards;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0;}
+      to{opacity:1;}
+    }
+  </style>
+</head>
+<body>
+
+  <h1 style="color:#222;">???</h1>
+  <!-- şəkil adresini öz faylınla əvəz et -->
+  <img src="heart.png" alt="Heart" class="heart" id="heart">
+
+  <div class="question-box" id="quiz">
+    <div class="question" id="qText"></div>
+    <div class="answers" id="ansBtns"></div>
+  </div>
+
+  <div id="finalMsg">senin üçün darıxdım :)</div>
+
+<script>
+  // suallar
+  const quiz = [
+  { q: "senin yoxluğunda en çox ne edirem?", a: ["mahnı dinleyirem", "film izleyirem", "darıxıram"], c: 2 },
+  { q: "en çox darıxmaq zamanı hansıdır?", a: ["seher mesaj yoxdursa", "günorta", "gece yatanda"],  c: "all" },
+  { q: "senin mesajını gördükde ne olur?", a: ["sevinirəm", "gülümseyirem", "heyecanlanıram"],  c: "all" }
+];
+
+
+  let index=0;
+  let heartSize=80; // başlanğıc ölçü
+
+  const heartEl=document.getElementById('heart');
+  const qText=document.getElementById('qText');
+  const ansBtns=document.getElementById('ansBtns');
+  const quizEl=document.getElementById('quiz');
+  const finalMsg=document.getElementById('finalMsg');
+
+  function showQuestion(){
+    qText.textContent=quiz[index].q;
+    ansBtns.innerHTML='';
+    quiz[index].a.forEach((ans,i)=>{
+      const btn=document.createElement('button');
+      btn.textContent=ans;
+      btn.onclick=()=>checkAnswer(i);
+      ansBtns.appendChild(btn);
+    });
+  }
+
+  function moveHeart() {
+    heartSize += 100; 
+    heartEl.style.width = heartSize + 'px';
+  }
+
+  function checkAnswer(i){
+  if(quiz[index].c === "all" || i === quiz[index].c){
+    moveHeart(); // düzgün cavab və ya bütün variantlar
+    index++;
+    if(index < quiz.length){
+      showQuestion();
+    } else {
+      quizEl.style.display = 'none';
+      finalMsg.style.display = 'block';
+    }
+  } else {
+    alert("bir daha fikirleş 😉");
+  }
+}
+
+  // start
+  showQuestion();
+</script>
+
+</body>
+</html>
